@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>document</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f2f2f2;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    form {
+      background-color: rgb(255, 253, 253);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #000000;
+    }
+
+    #output {
+      margin-top: 30px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 30px auto;
+      box-shadow: 0 0 10px rgba(117, 105, 105, 0.1);
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>FORM</h2>
+  <form id="userForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="phone">Phone No (255...):</label>
+    <input type="text" id="phone" placeholder="255..." required>
+    <div class="error" id="phoneError"></div>
+
+    <label for="gender">Gender:</label>
+    <select id="gender" required>
+      <option value="">--Choose--</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label for="marital">Marita status:</label>
+    <select id="marital" required>
+      <option value="">--Choose--</option>
+      <option value="Single">Single</option>
+      <option value="Marrige">Marrige</option>
+      <option value="Devorced">Devorced</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    const form = document.getElementById('userForm');
+    const output = document.getElementById('output');
+    const phoneError = document.getElementById('phoneError');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); 
+
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const gender = document.getElementById('gender').value;
+      const marital = document.getElementById('marital').value;
+
+      
+      if (!phone.startsWith("255")) {
+        phoneError.textContent = "255.";
+        return;
+      } else {
+        phoneError.textContent = "";
+      }
+
+     
+      output.innerHTML = `
+        <h3>User information</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Phone Number:</strong> ${phone}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>Marital status:</strong> ${marital}</p>
+      `;
+
+    
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
